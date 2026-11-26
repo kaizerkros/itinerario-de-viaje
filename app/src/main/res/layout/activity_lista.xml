@@ -5,6 +5,7 @@
         <TextView style="@style/EstiloTituloViaje" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/mis_viajes" />
         <Button android:id="@+id/btnAgregar" style="@style/EstiloBotonViaje" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/agregar" />
         <Button android:id="@+id/btnPerfil" style="@style/EstiloBotonViaje" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="@string/perfil" />
+        <Button android:id="@+id/btnCerrarSesion" style="@style/EstiloBotonViaje" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="@string/cerrar_sesion" />
     </LinearLayout>
     <ScrollView android:layout_width="match_parent" android:layout_height="match_parent">
         <LinearLayout android:id="@+id/contenedorViajes" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp" />

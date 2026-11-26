@@ -6,6 +6,9 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
+
+import com.google.firebase.auth.FirebaseAuth;
 
 import java.util.List;
 
@@ -16,6 +19,14 @@ public class ListaActivity extends Activity {
         setContentView(R.layout.activity_lista);
         findViewById(R.id.btnAgregar).setOnClickListener(v -> startActivity(new Intent(this, AgregarActivity.class)));
         findViewById(R.id.btnPerfil).setOnClickListener(v -> startActivity(new Intent(this, IAActivity.class)));
+        findViewById(R.id.btnCerrarSesion).setOnClickListener(v -> {
+            FirebaseAuth.getInstance().signOut();
+            Toast.makeText(this, "Sesión cerrada", Toast.LENGTH_SHORT).show();
+            Intent intent = new Intent(this, MainActivity.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
+            finish();
+        });
     }
 
     @Override

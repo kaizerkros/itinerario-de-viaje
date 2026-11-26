@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1039064529599",
+    "project_id": "iot-jueves02",
+    "storage_bucket": "iot-jueves02.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1039064529599:android:42dea2c240ca1f784ce40a",
+        "android_client_info": {
+          "package_name": "com.example.itinerarioviaje"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCE8Q4ADODVRPJupzljkJRdmGbw4UefMi0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

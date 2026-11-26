@@ -73,4 +73,5 @@
     <string name="sugerencia_comida">Para planificar comidas, busca opciones cercanas a tus actividades, revisa horarios y precios, y considera restricciones alimentarias y alternativas locales.</string>
     <string name="sugerencia_transporte">Compara las opciones de transporte y sus horarios antes de salir. Agrupa actividades por zona, confirma los puntos de partida y considera tiempo adicional para los traslados.</string>
     <string name="sugerencia_general">Para tu consulta «%1$s», organiza las actividades por zona, confirma horarios y costos, y deja tiempo libre para traslados e imprevistos. Prueba preguntar por destino, presupuesto, seguridad, comida o transporte.</string>
+    <string name="cerrar_sesion">Cerrar sesión</string>
 </resources>

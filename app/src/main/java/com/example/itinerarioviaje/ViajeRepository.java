@@ -3,12 +3,18 @@ package com.example.itinerarioviaje;
 import android.content.Context;
 import android.content.SharedPreferences;
 
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.FirebaseFirestore;
+
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 final class ViajeRepository {
@@ -48,6 +54,7 @@ final class ViajeRepository {
             viajes.add(0, guardado);
         }
         guardar(preferences(context), viajes);
+        sincronizarViaje(guardado);
         return guardado;
     }
 
@@ -59,6 +66,7 @@ final class ViajeRepository {
             }
         }
         guardar(preferences(context), viajes);
+        eliminarViajeRemoto(id);
     }
 
     private static SharedPreferences preferences(Context context) {
@@ -120,5 +128,33 @@ final class ViajeRepository {
         if (!preferences.edit().putString(KEY_VIAJES, array.toString()).commit()) {
             throw new IllegalStateException("No se pudieron guardar los itinerarios en el dispositivo.");
         }
+    }
+
+    private static void sincronizarViaje(Viaje viaje) {
+        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+        if (user == null) return;
+
+        Map<String, Object> datos = new HashMap<>();
+        datos.put("destino", viaje.destino);
+        datos.put("fecha", viaje.fecha);
+        datos.put("duracion", viaje.duracion);
+        datos.put("presupuesto", viaje.presupuesto);
+        datos.put("actividades", viaje.actividades);
+        datos.put("realizado", viaje.realizado);
+
+        FirebaseFirestore.getInstance()
+                .collection("usuarios").document(user.getUid())
+                .collection("viajes").document(viaje.id)
+                .set(datos);
+    }
+
+    private static void eliminarViajeRemoto(String id) {
+        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+        if (user == null) return;
+
+        FirebaseFirestore.getInstance()
+                .collection("usuarios").document(user.getUid())
+                .collection("viajes").document(id)
+                .delete();
     }
 }
