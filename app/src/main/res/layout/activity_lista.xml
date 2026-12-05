@@ -1,13 +1,82 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:fitsSystemWindows="true">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:padding="12dp" android:gravity="center_vertical">
-        <TextView style="@style/EstiloTituloViaje" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/mis_viajes" />
-        <Button android:id="@+id/btnAgregar" style="@style/EstiloBotonViaje" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/agregar" />
-        <Button android:id="@+id/btnPerfil" style="@style/EstiloBotonViaje" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="@string/perfil" />
-        <Button android:id="@+id/btnCerrarSesion" style="@style/EstiloBotonViaje" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="@string/cerrar_sesion" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="20dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="8dp">
+        <TextView
+            style="@style/EstiloTituloViaje"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/mis_viajes" />
+        <Button
+            android:id="@+id/btnCerrarSesion"
+            style="@style/EstiloBotonFlotante"
+            android:layout_width="40dp"
+            android:layout_height="48dp"
+            android:layout_marginEnd="8dp"
+            android:minWidth="0dp"
+            android:minHeight="48dp"
+            android:onClick="cerrarSesion"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp"
+            android:text="@string/cerrar_sesion_x"
+            android:contentDescription="@string/cerrar_sesion_accesibilidad"
+            android:textSize="14sp" />
+        <Button
+            android:id="@+id/btnIA"
+            style="@style/EstiloBotonFlotante"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:minWidth="0dp"
+            android:minHeight="48dp"
+            android:onClick="abrirIA"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:textSize="12sp"
+            android:text="@string/sugerencias_ia" />
+        <ImageButton
+            android:id="@+id/btnPerfil"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/abrir_perfil"
+            android:onClick="abrirPerfil"
+            android:padding="8dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_perfil_vacio"
+            android:tint="@color/primario" />
     </LinearLayout>
-    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent">
-        <LinearLayout android:id="@+id/contenedorViajes" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp" />
-    </ScrollView>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/listaViajes"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingStart="12dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="88dp" />
+        <Button
+            android:id="@+id/btnAgregar"
+            style="@style/EstiloBotonFlotante"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|end"
+            android:layout_margin="20dp"
+            android:onClick="abrirAgregar"
+            android:text="@string/agregar_corto" />
+    </FrameLayout>
 </LinearLayout>

@@ -18,4 +18,16 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:textColor="@color/texto_secundario" />
+    <TextView
+        android:id="@+id/txtHorasTarjeta"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp" />
+    <Button
+        android:id="@+id/btnSumarHora"
+        style="@style/EstiloBotonViaje"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end"
+        android:text="@string/sumar_hora" />
 </LinearLayout>

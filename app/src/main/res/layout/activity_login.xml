@@ -19,8 +19,8 @@
             android:layout_width="match_parent" android:layout_height="wrap_content"
             android:hint="@string/contrasena_hint" android:inputType="textPassword" />
         <Button android:id="@+id/btnIngresar" style="@style/EstiloBotonViaje" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="24dp" android:text="@string/ingresar" />
+            android:layout_marginTop="24dp" android:onClick="ingresar" android:text="@string/ingresar" />
         <Button android:id="@+id/btnCrearCuenta" style="@style/EstiloBotonViaje" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="8dp" android:text="@string/crear_cuenta" />
+            android:layout_marginTop="8dp" android:onClick="abrirRegistro" android:text="@string/crear_cuenta" />
     </LinearLayout>
 </ScrollView>
