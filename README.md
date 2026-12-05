@@ -6,7 +6,6 @@ Aplicación Android desarrollada para las evaluaciones sumativas de Aplicaciones
 
 - Registro e inicio de sesión con Firebase Authentication.
 - Sesión persistente y cierre de sesión desde la Lista con confirmación.
-- Perfil del usuario con datos guardados en Firestore.
 - Lista dinámica de itinerarios con `RecyclerView`; permite sumar horas y abrir el detalle de cada viaje.
 - Crear, editar, marcar y eliminar itinerarios. Se guardan localmente; los cambios se envían a Firestore cuando hay una sesión activa.
 - Asistente de sugerencias de viaje de ejemplo, disponible sin conexión; no utiliza Gemini.

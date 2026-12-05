@@ -35,10 +35,6 @@ class ListaActivity : Activity(), ViajeAdapter.Listener {
         startActivity(Intent(this, IAActivity::class.java))
     }
 
-    fun abrirPerfil(view: View) {
-        startActivity(Intent(this, PerfilActivity::class.java))
-    }
-
     fun cerrarSesion(view: View) {
         AlertDialog.Builder(this)
             .setTitle(R.string.confirmar_cierre_sesion_titulo)

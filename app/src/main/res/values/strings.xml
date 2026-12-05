@@ -41,7 +41,6 @@
     <string name="registro_exitoso_sin_perfil">Cuenta creada para %1$s. Preferencia: %2$s. No se pudo guardar el perfil en Firestore.</string>
     <string name="mis_viajes">Mis viajes</string>
     <string name="agregar">Agregar viaje</string>
-    <string name="perfil">Perfil</string>
     <string name="abrir_ia">IA</string>
     <string name="cerrar_sesion_x">X</string>
     <string name="sesion_cerrada">Sesión cerrada</string>
@@ -117,14 +116,6 @@
     <string name="sugerencia_transporte">Compara las opciones de transporte y sus horarios antes de salir. Agrupa actividades por zona, confirma los puntos de partida y considera tiempo adicional para los traslados.</string>
     <string name="sugerencia_general">Para tu consulta «%1$s», organiza las actividades por zona, confirma horarios y costos, y deja tiempo libre para traslados e imprevistos. Prueba preguntar por destino, presupuesto, seguridad, comida o transporte.</string>
     <string name="cerrar_sesion">Cerrar sesión X</string>
-    <string name="abrir_perfil">Abrir perfil de usuario</string>
-    <string name="icono_perfil">Icono de perfil de usuario</string>
-    <string name="mi_perfil">Mi perfil</string>
-    <string name="nombre_perfil">Nombre</string>
-    <string name="perfil_cargando">Cargando datos…</string>
-    <string name="perfil_sin_datos">No hay datos de perfil guardados para esta cuenta.</string>
-    <string name="perfil_error_carga">No se pudieron cargar los datos del perfil.</string>
-    <string name="dato_no_disponible">No disponible</string>
     <string name="sugerencias_ia">Sugerencias IA</string>
     <string name="agregar_corto">Agregar</string>
 </resources>

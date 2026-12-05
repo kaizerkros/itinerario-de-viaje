@@ -43,17 +43,6 @@
             android:paddingEnd="10dp"
             android:textSize="12sp"
             android:text="@string/sugerencias_ia" />
-        <ImageButton
-            android:id="@+id/btnPerfil"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:background="?android:attr/selectableItemBackgroundBorderless"
-            android:contentDescription="@string/abrir_perfil"
-            android:onClick="abrirPerfil"
-            android:padding="8dp"
-            android:scaleType="centerInside"
-            android:src="@drawable/ic_perfil_vacio"
-            android:tint="@color/primario" />
     </LinearLayout>
 
     <FrameLayout
