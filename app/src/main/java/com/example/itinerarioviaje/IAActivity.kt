@@ -5,6 +5,7 @@ import android.util.Log
 import android.view.View
 import android.widget.Button
 import android.widget.EditText
+import android.widget.ScrollView
 import android.widget.TextView
 import androidx.activity.ComponentActivity
 import androidx.lifecycle.lifecycleScope
@@ -19,15 +20,18 @@ import kotlinx.coroutines.launch
 class IAActivity : ComponentActivity() {
     private lateinit var edtConsulta: EditText
     private lateinit var txtRespuesta: TextView
+    private lateinit var txtConsultaUsuario: TextView
     private lateinit var btnPreguntar: Button
+    private lateinit var scrollConversacion: ScrollView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_ia)
         edtConsulta = findViewById(R.id.edtConsultaIA)
         txtRespuesta = findViewById(R.id.txtRespuestaIA)
+        txtConsultaUsuario = findViewById(R.id.txtConsultaUsuario)
         btnPreguntar = findViewById(R.id.btnPreguntarIA)
-        txtRespuesta.visibility = View.GONE
+        scrollConversacion = findViewById(R.id.scrollConversacion)
     }
 
     fun preguntarIA(view: View) {
@@ -38,6 +42,10 @@ class IAActivity : ComponentActivity() {
             return
         }
         edtConsulta.error = null
+        txtConsultaUsuario.text = consulta
+        txtConsultaUsuario.visibility = View.VISIBLE
+        findViewById<TextView>(R.id.txtEtiquetaUsuario).visibility = View.VISIBLE
+        txtRespuesta.visibility = View.VISIBLE
         btnPreguntar.isEnabled = false
         mostrarRespuesta(R.string.ia_leyendo_viajes)
         val coleccion = ViajeRepository.coleccionViajesDelUsuario()
@@ -115,6 +123,9 @@ class IAActivity : ComponentActivity() {
     private fun mostrarRespuesta(respuesta: CharSequence) {
         txtRespuesta.text = respuesta
         txtRespuesta.visibility = View.VISIBLE
+        scrollConversacion.post {
+            scrollConversacion.fullScroll(View.FOCUS_DOWN)
+        }
     }
 
     private fun mostrarRespuesta(recurso: Int) {
