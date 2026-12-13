@@ -2,7 +2,9 @@ package com.example.itinerarioviaje
 
 import android.app.Activity
 import android.os.Bundle
+import android.util.Log
 import android.view.View
+import android.widget.Button
 import android.widget.EditText
 import android.widget.Spinner
 import android.widget.Toast
@@ -78,31 +80,78 @@ class AgregarActivity : Activity() {
             edtHoras.requestFocus()
             return
         }
-        if (edtPresupuesto.text.toString().trim().isEmpty()) {
+        val textoPresupuesto = edtPresupuesto.text.toString().trim()
+        if (textoPresupuesto.isEmpty()) {
             edtPresupuesto.error = getString(R.string.error_presupuesto)
             edtPresupuesto.requestFocus()
             return
         }
+        val presupuesto = textoPresupuesto.toIntOrNull()
+        if (presupuesto == null || presupuesto < 0) {
+            edtPresupuesto.error = getString(R.string.error_presupuesto_invalido)
+            edtPresupuesto.requestFocus()
+            return
+        }
+        val actividades = edtActividades.text.toString().trim()
+        if (actividades.isEmpty()) {
+            edtActividades.error = getString(R.string.error_actividades)
+            edtActividades.requestFocus()
+            return
+        }
+        listOf(
+            edtDestino,
+            edtFechaInicio,
+            edtDuracion,
+            edtHoras,
+            edtPresupuesto,
+            edtActividades
+        ).forEach { it.error = null }
 
         val viaje = Viaje(
             id = viajeExistente?.id ?: "",
             destino = edtDestino.text.toString().trim(),
             fecha = edtFechaInicio.text.toString().trim(),
             duracion = edtDuracion.text.toString().trim(),
-            presupuesto = getString(
-                R.string.presupuesto_formato,
-                edtPresupuesto.text.toString().trim()
-            ),
-            actividades = edtActividades.text.toString().trim(),
+            presupuesto = getString(R.string.presupuesto_formato, presupuesto),
+            actividades = actividades,
             horas = horas,
             realizado = viajeExistente?.realizado ?: false
         )
-        ViajeRepository.guardarViaje(this, viaje)
-        Toast.makeText(this, R.string.viaje_guardado, Toast.LENGTH_SHORT).show()
-        finish()
+        val coleccion = ViajeRepository.coleccionViajesDelUsuario()
+        if (coleccion == null) {
+            Toast.makeText(this, R.string.error_sesion_firestore, Toast.LENGTH_LONG).show()
+            return
+        }
+
+        val botonGuardar = findViewById<Button>(R.id.btnGuardarViaje)
+        botonGuardar.isEnabled = false
+        val datos = viaje.toFirestoreMap()
+        val alCompletar: (Boolean, Exception?) -> Unit = { exitoso, error ->
+            if (exitoso) {
+                Toast.makeText(this, R.string.viaje_guardado, Toast.LENGTH_SHORT).show()
+                finish()
+            } else {
+                Log.e(TAG, "No se pudo guardar el itinerario en Firestore.", error)
+                botonGuardar.isEnabled = true
+                Toast.makeText(this, R.string.error_guardar_viaje, Toast.LENGTH_LONG).show()
+            }
+        }
+        if (viaje.id.isBlank()) {
+            coleccion.add(datos).addOnCompleteListener { tarea ->
+                alCompletar(tarea.isSuccessful, tarea.exception)
+            }
+        } else {
+            coleccion.document(viaje.id).set(datos).addOnCompleteListener { tarea ->
+                alCompletar(tarea.isSuccessful, tarea.exception)
+            }
+        }
     }
 
     fun volver(view: View) {
         finish()
+    }
+
+    companion object {
+        private const val TAG = "AgregarActivity"
     }
 }

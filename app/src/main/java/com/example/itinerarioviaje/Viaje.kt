@@ -13,6 +13,16 @@ data class Viaje(
     var horas: Int = 0,
     val realizado: Boolean = false
 ) {
+    fun toFirestoreMap(): Map<String, Any> = mapOf(
+        "destino" to destino,
+        "fecha" to fecha,
+        "duracion" to duracion,
+        "presupuesto" to presupuesto,
+        "actividades" to actividades,
+        "horas" to horas,
+        "realizado" to realizado
+    )
+
     fun toJson(): JSONObject {
         return try {
             JSONObject()

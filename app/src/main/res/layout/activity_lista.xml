@@ -58,6 +58,15 @@
             android:paddingTop="4dp"
             android:paddingEnd="12dp"
             android:paddingBottom="88dp" />
+        <TextView
+            android:id="@+id/txtEstadoLista"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:padding="24dp"
+            android:text="@string/lista_cargando"
+            android:visibility="gone" />
         <Button
             android:id="@+id/btnAgregar"
             style="@style/EstiloBotonFlotante"

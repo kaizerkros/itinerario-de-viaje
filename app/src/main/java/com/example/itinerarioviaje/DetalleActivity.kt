@@ -3,12 +3,15 @@ package com.example.itinerarioviaje
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.widget.Button
 import android.widget.TextView
+import android.widget.Toast
 
 class DetalleActivity : Activity() {
     private lateinit var viaje: Viaje
+    private var operacionEnCurso = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -42,14 +45,50 @@ class DetalleActivity : Activity() {
     }
 
     fun marcarRealizado(view: View) {
-        viaje = viaje.copy(realizado = !viaje.realizado)
-        ViajeRepository.guardarViaje(this, viaje)
-        mostrarViaje()
+        if (operacionEnCurso) return
+        val coleccion = ViajeRepository.coleccionViajesDelUsuario()
+        if (coleccion == null) {
+            Toast.makeText(this, R.string.error_sesion_firestore, Toast.LENGTH_LONG).show()
+            return
+        }
+        val estadoAnterior = viaje.realizado
+        val boton = findViewById<Button>(R.id.btnMarcar)
+        operacionEnCurso = true
+        boton.isEnabled = false
+        coleccion.document(viaje.id).update("realizado", !estadoAnterior)
+            .addOnCompleteListener { tarea ->
+                operacionEnCurso = false
+                boton.isEnabled = true
+                if (tarea.isSuccessful) {
+                    viaje = viaje.copy(realizado = !estadoAnterior)
+                    mostrarViaje()
+                } else {
+                    Log.e(TAG, "No se pudo actualizar el estado del itinerario.", tarea.exception)
+                    Toast.makeText(this, R.string.error_actualizar_viaje, Toast.LENGTH_LONG).show()
+                }
+            }
     }
 
     fun eliminar(view: View) {
-        ViajeRepository.eliminarViaje(this, viaje.id)
-        finish()
+        if (operacionEnCurso) return
+        val coleccion = ViajeRepository.coleccionViajesDelUsuario()
+        if (coleccion == null) {
+            Toast.makeText(this, R.string.error_sesion_firestore, Toast.LENGTH_LONG).show()
+            return
+        }
+        operacionEnCurso = true
+        findViewById<Button>(R.id.btnEliminar).isEnabled = false
+        coleccion.document(viaje.id).delete().addOnCompleteListener { tarea ->
+            if (tarea.isSuccessful) {
+                Toast.makeText(this, R.string.viaje_eliminado, Toast.LENGTH_SHORT).show()
+                finish()
+            } else {
+                Log.e(TAG, "No se pudo eliminar el itinerario de Firestore.", tarea.exception)
+                operacionEnCurso = false
+                findViewById<Button>(R.id.btnEliminar).isEnabled = true
+                Toast.makeText(this, R.string.error_eliminar_viaje, Toast.LENGTH_LONG).show()
+            }
+        }
     }
 
     private fun mostrarViaje() {
@@ -71,6 +110,7 @@ class DetalleActivity : Activity() {
     }
 
     companion object {
+        private const val TAG = "DetalleActivity"
         const val EXTRA_VIAJE = "com.example.itinerarioviaje.VIAJE"
         const val EXTRA_ID = "com.example.itinerarioviaje.ID"
         const val EXTRA_DESTINO = "com.example.itinerarioviaje.DESTINO"
